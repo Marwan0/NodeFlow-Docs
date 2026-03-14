@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     
-    <!-- Prism CSS (Dark Theme) -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <!-- Prism CSS -->
+    <link id="prism-theme" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
     
     <style>
         :root {
@@ -22,8 +22,44 @@
             --accent-purple-glow: rgba(124, 58, 237, 0.4);
             --accent-green: #059669;
             --text-main: #e2e8f0;
+            --text-heading: #ffffff;
             --text-muted: #94a3b8;
             --border-light: rgba(255, 255, 255, 0.08);
+            --sidebar-bg: rgba(26, 29, 45, 0.75);
+            --toc-active-bg: rgba(124, 58, 237, 0.15);
+            --h1-gradient: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+            --link-color: #a8b1ff;
+            --code-color: #a5b4fc;
+            --pre-bg: #1e2136;
+            --th-bg: rgba(255, 255, 255, 0.03);
+            --tr-hover: rgba(255, 255, 255, 0.02);
+            --blockquote-bg: rgba(124, 58, 237, 0.08);
+            --scrollbar-thumb: #cbd5e1;
+            --scrollbar-thumb-hover: #94a3b8;
+        }
+
+        :root[data-theme="light"] {
+            --bg-dark: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f1f5f9;
+            --accent-purple: #6d28d9;
+            --accent-purple-glow: rgba(109, 40, 217, 0.2);
+            --accent-green: #059669;
+            --text-main: #334155;
+            --text-heading: #0f172a;
+            --text-muted: #64748b;
+            --border-light: rgba(0, 0, 0, 0.1);
+            --sidebar-bg: rgba(248, 250, 252, 0.95);
+            --toc-active-bg: rgba(109, 40, 217, 0.1);
+            --h1-gradient: linear-gradient(135deg, #0f172a 0%, #4f46e5 100%);
+            --link-color: #4f46e5;
+            --code-color: #4338ca;
+            --pre-bg: #f1f5f9;
+            --th-bg: rgba(0, 0, 0, 0.03);
+            --tr-hover: rgba(0, 0, 0, 0.02);
+            --blockquote-bg: rgba(109, 40, 217, 0.05);
+            --scrollbar-thumb: #cbd5e1;
+            --scrollbar-thumb-hover: #6d28d9;
         }
 
         * {
@@ -52,12 +88,12 @@
             background: var(--bg-dark);
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: var(--scrollbar-thumb);
             border-radius: 5px;
         }
         
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: var(--scrollbar-thumb-hover);
         }      
 
         /* Sidebar Navigation */
@@ -67,7 +103,7 @@
             position: sticky;
             top: 0;
             padding: 2.5rem 2rem;
-            background: rgba(26, 29, 45, 0.75);
+            background: var(--sidebar-bg);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-right: 1px solid var(--border-light);
@@ -106,8 +142,8 @@
         }
 
         .toc-list a:hover, .toc-list a.active {
-            color: #fff;
-            background: rgba(124, 58, 237, 0.15);
+            color: var(--text-heading);
+            background: var(--toc-active-bg);
             transform: translateX(4px);
         }
 
@@ -134,7 +170,7 @@
 
         /* Typography */
         h1, h2, h3, h4 {
-            color: #fff;
+            color: var(--text-heading);
             margin-top: 3rem;
             margin-bottom: 1rem;
             font-weight: 600;
@@ -144,7 +180,7 @@
         h1 {
             font-size: 3.5rem;
             font-weight: 700;
-            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            background: var(--h1-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-top: 0;
@@ -172,7 +208,7 @@
 
         h3 {
             font-size: 1.4rem;
-            color: #e2e8f0;
+            color: var(--text-heading);
         }
 
         p {
@@ -180,14 +216,14 @@
         }
 
         a {
-            color: #a8b1ff;
+            color: var(--link-color);
             text-decoration: none;
             border-bottom: 1px solid transparent;
             transition: border-color 0.2s ease;
         }
 
         a:hover {
-            border-color: #a8b1ff;
+            border-color: var(--link-color);
         }
 
         hr {
@@ -219,7 +255,7 @@
             background: var(--bg-card);
             padding: 0.2rem 0.4rem;
             border-radius: 4px;
-            color: #a5b4fc;
+            color: var(--code-color);
         }
 
         pre code {
@@ -229,7 +265,8 @@
         }
 
         pre {
-            background: #1e2136 !important;
+            background: var(--pre-bg) !important;
+            color: var(--text-main) !important;
             padding: 1.5rem !important;
             border-radius: 10px !important;
             overflow-x: auto;
@@ -260,9 +297,9 @@
         }
 
         th {
-            background: rgba(255, 255, 255, 0.03);
+            background: var(--th-bg);
             font-weight: 600;
-            color: #fff;
+            color: var(--text-heading);
             text-transform: uppercase;
             font-size: 0.85rem;
             letter-spacing: 0.5px;
@@ -273,14 +310,14 @@
         }
 
         tr:hover td {
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--tr-hover);
         }
 
         /* Blockquotes */
         blockquote {
             margin: 2rem 0;
             padding: 1.5rem 2rem;
-            background: rgba(124, 58, 237, 0.08);
+            background: var(--blockquote-bg);
             border-left: 4px solid var(--accent-purple);
             border-radius: 0 10px 10px 0;
             position: relative;
@@ -347,7 +384,12 @@
 
     <!-- Sidebar TOC -->
     <aside class="sidebar">
-        <h2>Contents</h2>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h2 style="margin-bottom: 0;">Contents</h2>
+            <button id="theme-toggle" style="background: var(--blockquote-bg); border: 1px solid var(--border-light); cursor: pointer; font-size: 1.25rem; padding: 0.3rem; border-radius: 8px; transition: background 0.2s; color: var(--text-main); display: flex; align-items: center; justify-content: center;" title="Toggle Theme">
+                <span class="icon">🌙</span>
+            </button>
+        </div>
         <ul id="toc" class="toc-list">
             <!-- Populated by JS -->
         </ul>
@@ -1301,10 +1343,11 @@ public class HealthCheckNode : NodeData
                 pre.parentNode.replaceChild(div, pre);
             });
 
-            // Initialize Mermaid with dark theme
+            // Initialize Mermaid
+            const initialTheme = (localStorage.getItem('theme-pref') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'light' ? 'default' : 'dark';
             mermaid.initialize({ 
                 startOnLoad: true, 
-                theme: 'dark',
+                theme: initialTheme,
                 themeVariables: {
                     fontFamily: 'Inter',
                     primaryColor: '#1a1d2d',
@@ -1350,6 +1393,75 @@ public class HealthCheckNode : NodeData
                 li.appendChild(a);
                 toc.appendChild(li);
             });
+
+            // Theme Toggle Logic
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            if (themeToggleBtn) {
+                const themeIcon = themeToggleBtn.querySelector('.icon');
+                const prismThemeLink = document.getElementById('prism-theme');
+                
+                const savedTheme = localStorage.getItem('theme-pref');
+                const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const currentTheme = savedTheme ? savedTheme : (systemPrefersDark ? 'dark' : 'light');
+                
+                function applyTheme(theme) {
+                    document.documentElement.setAttribute('data-theme', theme);
+                    if (theme === 'light') {
+                        themeIcon.textContent = '☀️';
+                        if (prismThemeLink) prismThemeLink.href = "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css";
+                    } else {
+                        themeIcon.textContent = '🌙';
+                        if (prismThemeLink) prismThemeLink.href = "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css";
+                    }
+                    localStorage.setItem('theme-pref', theme);
+                }
+                applyTheme(currentTheme);
+
+                themeToggleBtn.addEventListener('click', () => {
+                    const newTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                    applyTheme(newTheme);
+                });
+            }
+
+            // Scroll Spy Logic - Intersection Observer
+            const observerOptions = {
+                root: null,
+                rootMargin: '-10px 0px -70% 0px',
+                threshold: 0
+            };
+
+            const scrollSpyObserver = new IntersectionObserver((entries) => {
+                const activeEntries = entries.filter(entry => entry.isIntersecting);
+                
+                if (activeEntries.length > 0) {
+                    const latestEntry = activeEntries[activeEntries.length - 1]; // get most recently updated
+                    const id = latestEntry.target.id;
+                    
+                    document.querySelectorAll('.toc-list a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    
+                    const activeLink = document.querySelector(`.toc-list a[href="#${id}"]`);
+                    if (activeLink) {
+                        activeLink.classList.add('active');
+                        
+                        // Scroll TOC
+                        const parent = activeLink.closest('.sidebar');
+                        if (parent) {
+                            const linkRect = activeLink.getBoundingClientRect();
+                            const parentRect = parent.getBoundingClientRect();
+                            if (linkRect.bottom > parentRect.bottom || linkRect.top < parentRect.top) {
+                                parent.scrollTop = activeLink.offsetTop - parent.clientHeight / 2;
+                            }
+                        }
+                    }
+                }
+            }, observerOptions);
+
+            // Observe headings
+            setTimeout(() => {
+                document.querySelectorAll('h2[id], h3[id]').forEach(h => scrollSpyObserver.observe(h));
+            }, 100);
 
             // Highlight Code
             Prism.highlightAll();
